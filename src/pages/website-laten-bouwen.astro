@@ -1,0 +1,272 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { FaCheck } from "react-icons/fa";
+
+const title = "Website laten bouwen";
+const meta_title = "Website laten bouwen | Flitsmoment";
+const description =
+  "Een professionele, supersnelle en betaalbare website laten bouwen? Flitsmoment bouwt op maat gemaakte websites die scoren in Google en perfect werken op elk apparaat.";
+
+// Voordelen / waarom Flitsmoment
+const benefits = [
+  {
+    title: "Razendsnel & SEO-vriendelijk",
+    content:
+      "Wij bouwen met moderne technologie waardoor je website in een flits laadt. Snelle websites scoren beter in Google én zorgen voor meer tevreden bezoekers.",
+  },
+  {
+    title: "Volledig op maat",
+    content:
+      "Geen standaard sjabloon, maar een uniek ontwerp dat past bij jouw merk, doelgroep en doelen. Jij denkt mee, wij bouwen.",
+  },
+  {
+    title: "Werkt op elk apparaat",
+    content:
+      "Je website ziet er perfect uit op desktop, tablet en mobiel. Responsief design is bij ons altijd standaard inbegrepen.",
+  },
+  {
+    title: "Zelf eenvoudig beheren",
+    content:
+      "Wil je zelf teksten of foto's aanpassen? Dat kan. Wij leveren een gebruiksvriendelijk beheersysteem en leggen je precies uit hoe het werkt.",
+  },
+];
+
+// Werkwijze / stappenplan
+const steps = [
+  {
+    number: "01",
+    title: "Kennismaking & wensen",
+    content:
+      "In een vrijblijvend gesprek bespreken we jouw wensen, doelen en stijl. Zo weten we precies wat jij nodig hebt.",
+  },
+  {
+    number: "02",
+    title: "Ontwerp",
+    content:
+      "We maken een ontwerp dat past bij jouw merk. Je krijgt het te zien en kunt feedback geven tot het helemaal goed is.",
+  },
+  {
+    number: "03",
+    title: "Bouw & ontwikkeling",
+    content:
+      "Wij bouwen je website snel, veilig en geoptimaliseerd voor Google. Met oog voor elk detail.",
+  },
+  {
+    number: "04",
+    title: "Lancering & nazorg",
+    content:
+      "Na een laatste controle gaat je website live. Ook daarna staan we voor je klaar met onderhoud en support.",
+  },
+];
+
+// Pakketten
+const packages = [
+  {
+    name: "Starter",
+    price: "vanaf €495",
+    description: "Ideaal voor zzp'ers en kleine ondernemers die snel online willen.",
+    features: [
+      "One-page website",
+      "Responsief design",
+      "Contactformulier",
+      "Basis SEO-optimalisatie",
+      "Levering binnen 2 weken",
+    ],
+    featured: false,
+  },
+  {
+    name: "Professional",
+    price: "vanaf €995",
+    description: "De complete website voor groeiende bedrijven.",
+    features: [
+      "Tot 8 pagina's",
+      "Uniek maatwerk ontwerp",
+      "Zelf teksten & foto's beheren",
+      "Uitgebreide SEO-optimalisatie",
+      "Google Analytics koppeling",
+      "Gratis support gedurende 1 maand",
+    ],
+    featured: true,
+  },
+  {
+    name: "Maatwerk",
+    price: "op aanvraag",
+    description: "Webshop of speciale wensen? Wij bouwen het.",
+    features: [
+      "Onbeperkt aantal pagina's",
+      "Webshop of maatwerk functionaliteit",
+      "Koppelingen met externe systemen",
+      "Volledige SEO-strategie",
+      "Doorlopend onderhoud mogelijk",
+    ],
+    featured: false,
+  },
+];
+---
+
+<Base title={title} meta_title={meta_title} description={description}>
+  <PageHeader title={title} />
+
+  <!-- Intro -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center text-center">
+        <div class="lg:col-8">
+          <h2 class="mb-4">Een website die wél presteert</h2>
+          <p class="mb-8 text-lg">
+            Bij Flitsmoment bouwen we websites die niet alleen mooi zijn, maar
+            ook werken: snel, vindbaar in Google en gericht op resultaat. Of je
+            nu net begint of toe bent aan een upgrade — wij maken een website
+            waar je trots op bent.
+          </p>
+          <a class="btn btn-primary" href="/contact">Vraag een offerte aan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /Intro -->
+
+  <!-- Voordelen -->
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center text-center">
+        <div class="lg:col-8 mb-12">
+          <h2 class="mb-4">Waarom je website laten bouwen door Flitsmoment?</h2>
+          <p class="text-lg">
+            Wij combineren strak design met techniek die écht snel is.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        {
+          benefits.map((benefit) => (
+            <div class="mb-8 md:col-6">
+              <div class="h-full rounded-xl bg-body p-8 dark:bg-darkmode-body">
+                <h3
+                  class="mb-3 text-h4"
+                  set:html={markdownify(benefit.title)}
+                />
+                <p set:html={markdownify(benefit.content)} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <!-- /Voordelen -->
+
+  <!-- Werkwijze -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center text-center">
+        <div class="lg:col-8 mb-12">
+          <h2 class="mb-4">Zo werken we</h2>
+          <p class="text-lg">
+            Van eerste idee tot live website — in vier heldere stappen.
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        {
+          steps.map((step) => (
+            <div class="mb-8 md:col-6 lg:col-3">
+              <div class="h-full rounded-xl bg-light p-8 dark:bg-darkmode-light">
+                <span class="mb-3 block text-h2 font-bold text-primary">
+                  {step.number}
+                </span>
+                <h3 class="mb-2 text-h5" set:html={markdownify(step.title)} />
+                <p set:html={markdownify(step.content)} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <!-- /Werkwijze -->
+
+  <!-- Pakketten -->
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center text-center">
+        <div class="lg:col-8 mb-12">
+          <h2 class="mb-4">Onze pakketten</h2>
+          <p class="text-lg">
+            Transparante prijzen, geen verrassingen achteraf. Niet zeker welk
+            pakket past? We denken graag met je mee.
+          </p>
+        </div>
+      </div>
+      <div class="row justify-center">
+        {
+          packages.map((pkg) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <div
+                class={`flex h-full flex-col rounded-xl p-8 ${
+                  pkg.featured
+                    ? "bg-primary text-white"
+                    : "bg-body dark:bg-darkmode-body"
+                }`}
+              >
+                <h3
+                  class={`mb-1 text-h4 ${pkg.featured ? "text-white" : ""}`}
+                  set:html={markdownify(pkg.name)}
+                />
+                <span class="mb-4 block text-h5 font-bold">{pkg.price}</span>
+                <p
+                  class={`mb-6 ${pkg.featured ? "text-white/90" : ""}`}
+                  set:html={markdownify(pkg.description)}
+                />
+                <ul class="mb-8 grow">
+                  {pkg.features.map((feature) => (
+                    <li class="relative mb-3 pl-6">
+                      <FaCheck
+                        className={`absolute left-0 top-1.5 ${
+                          pkg.featured ? "text-white" : "text-primary"
+                        }`}
+                      />
+                      <span set:html={markdownify(feature)} />
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  class={`btn mt-auto ${
+                    pkg.featured
+                      ? "bg-white text-primary hover:bg-white/90"
+                      : "btn-outline-primary"
+                  }`}
+                  href="/contact"
+                >
+                  Vraag aan
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <!-- /Pakketten -->
+
+  <!-- CTA -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="rounded-xl bg-light px-4 py-16 text-center dark:bg-darkmode-light xl:p-20">
+        <div class="row justify-center">
+          <div class="lg:col-8">
+            <h2 class="mb-4">Klaar voor een website die scoort?</h2>
+            <p class="mb-8 text-lg">
+              Neem vrijblijvend contact op. We bespreken graag jouw wensen en
+              maken een passende offerte op maat.
+            </p>
+            <a class="btn btn-primary" href="/contact">Neem contact op</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /CTA -->
+</Base>
